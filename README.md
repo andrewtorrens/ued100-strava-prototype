@@ -5,7 +5,7 @@ Front-end prototype of the Strava web feed and activity pages, redesigned to imp
 - **Live site:** https://andrewtorrens.github.io/ued100-strava-prototype/
 - **Repository:** https://github.com/andrewtorrens/ued100-strava-prototype
 - **Figma interactive prototype (wireframe flow):** [open in Figma](https://www.figma.com/proto/fHIHaxP1ypCoPnNtwuPql6/UED100-A2-%E2%80%93-Strava-redesign-wireframes-%E2%80%93-Andrew-Rose?node-id=1-2&p=f&t=qNWwwtVnNzBh3Cel-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2)
-- **Figma wireframes (canvas):** (https://www.figma.com/design/fHIHaxP1ypCoPnNtwuPql6/UED100-A2-%E2%80%93-Strava-redesign-wireframes-%E2%80%93-Andrew-Rose?node-id=0-1&t=wRCwnLIWPJrIacLJ-0)
+- **Figma wireframes (canvas):** [open in Figma](https://www.figma.com/design/fHIHaxP1ypCoPnNtwuPql6/UED100-A2-%E2%80%93-Strava-redesign-wireframes-%E2%80%93-Andrew-Rose?node-id=0-1&t=wRCwnLIWPJrIacLJ-0)
 - **Wireframe exports:** `docs/wireframes/`
 
 ## Running it
