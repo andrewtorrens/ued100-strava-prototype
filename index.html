@@ -8,12 +8,13 @@
        no third-party scripts. Note: a <meta> CSP can't set frame-ancestors;
        in production this would be an HTTP response header. -->
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+        content="default-src 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms; style-src 'self'; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com; form-action 'self'; base-uri 'self'; object-src 'none'">
   <title>Activity feed — Strava redesign prototype</title>
   <meta name="description" content="UED100 Assessment 2: redesigned Strava web feed prototype.">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/nav.js" defer></script>
+  <script src="js/clarity.js" async></script>
   <script src="js/feed.js" type="module"></script>
 </head>
 <body>
