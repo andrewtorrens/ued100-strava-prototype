@@ -49,11 +49,54 @@
         <a class="icon-btn icon-btn--bare is-visual-only" href="#" aria-disabled="true" aria-label="Notifications (not part of this prototype)"><span class="icon icon--bell" aria-hidden="true"></span></a>
         <button class="icon-btn icon-btn--bare theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode"><span class="icon icon--moon" aria-hidden="true"></span></button>
         <a class="icon-btn icon-btn--bare is-visual-only" href="#" aria-disabled="true" aria-label="Upload activity (not part of this prototype)"><span class="icon icon--plus icon--lg icon--accent" aria-hidden="true"></span></a>
+        <!-- A3 (usability finding U1): profile shortcut in the header, so the
+             streak/profile summary is one tap away on every page -->
+        <a class="icon-btn icon-btn--bare profile-link" href="index.html#profile" aria-label="Your profile and streak"><span class="avatar avatar--c0 avatar--header" aria-hidden="true">AR</span></a>
       </div>
     </div>
   </header>
 
   <div class="layout">
+    <!-- ===== Athlete summary: left column (desktop), top of page (mobile) =====
+         A3 change (usability finding U1): this card used to come last in the
+         source and sat below the footer links on mobile, so testers needed
+         ~2 minutes to find their streak. It now comes first, so the visual
+         order matches the source/keyboard order at every breakpoint.
+         Static content: shown for realism. -->
+    <section id="profile" class="profile card profile-card" aria-labelledby="profile-title">
+      <div class="profile-card__top">
+        <span class="avatar avatar--lg avatar--c0" aria-hidden="true">AR</span>
+        <h2 id="profile-title">Andy R.</h2>
+        <dl class="stats">
+          <div class="stat"><dt>Following</dt><dd>70</dd></div>
+          <div class="stat"><dt>Followers</dt><dd>62</dd></div>
+          <div class="stat"><dt>Activities</dt><dd>214</dd></div>
+        </dl>
+      </div>
+
+      <div class="profile-card__section profile-card__section--extra">
+        <p class="profile-card__label">Latest activity</p>
+        <p><a class="profile-card__link" href="activity.html?id=12">Morning coffee ride</a></p>
+      </div>
+
+      <div class="profile-card__section">
+        <p class="profile-card__label profile-card__streak">Your streak: <strong>5 weeks</strong></p>
+        <ol class="streak" aria-label="This week">
+          <li>M <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
+          <li>T <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
+          <li>W <span class="streak__dot" aria-hidden="true">11</span><span class="visually-hidden">rest</span></li>
+          <li>T <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
+          <li>F <span class="streak__dot" aria-hidden="true">13</span><span class="visually-hidden">rest</span></li>
+          <li>S <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
+          <li>S <span class="streak__dot" aria-hidden="true">15</span><span class="visually-hidden">rest</span></li>
+        </ol>
+      </div>
+
+      <div class="profile-card__section profile-card__section--extra">
+        <a class="profile-card__link" href="#" aria-disabled="true">Your training log <span class="icon icon--chevron" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
     <!-- ===== Main feed ===== -->
     <main id="main" tabindex="-1">
       <h1 class="visually-hidden">Activity feed</h1>
@@ -147,45 +190,10 @@
       </ul>
     </aside>
 
-    <!-- ===== Left column (desktop) / bottom (mobile): athlete summary =====
-         Static content: shown for realism. -->
-    <section class="profile card profile-card" aria-labelledby="profile-title">
-      <div class="profile-card__top">
-        <span class="avatar avatar--lg avatar--c0" aria-hidden="true">AR</span>
-        <h2 id="profile-title">Andy R.</h2>
-        <dl class="stats">
-          <div class="stat"><dt>Following</dt><dd>70</dd></div>
-          <div class="stat"><dt>Followers</dt><dd>62</dd></div>
-          <div class="stat"><dt>Activities</dt><dd>214</dd></div>
-        </dl>
-      </div>
-
-      <div class="profile-card__section">
-        <p class="profile-card__label">Latest activity</p>
-        <p><a class="profile-card__link" href="activity.html?id=12">Morning coffee ride</a></p>
-      </div>
-
-      <div class="profile-card__section">
-        <p class="profile-card__label">Your streak: 5 weeks</p>
-        <ol class="streak" aria-label="This week">
-          <li>M <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
-          <li>T <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
-          <li>W <span class="streak__dot" aria-hidden="true">11</span><span class="visually-hidden">rest</span></li>
-          <li>T <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
-          <li>F <span class="streak__dot" aria-hidden="true">13</span><span class="visually-hidden">rest</span></li>
-          <li>S <span class="streak__dot streak__dot--done" aria-hidden="true">✓</span><span class="visually-hidden">activity</span></li>
-          <li>S <span class="streak__dot" aria-hidden="true">15</span><span class="visually-hidden">rest</span></li>
-        </ol>
-      </div>
-
-      <div class="profile-card__section">
-        <a class="profile-card__link" href="#" aria-disabled="true">Your training log <span class="icon icon--chevron" aria-hidden="true"></span></a>
-      </div>
-    </section>
   </div>
 
   <footer class="site-footer">
-    <p>UED100 Assessment 2 prototype. Not affiliated with Strava, Inc. Sample data only.</p>
+    <p>UED100 Assessment 3 revised prototype. Not affiliated with Strava, Inc. Sample data only. Greyed-out items marked “Soon” are not part of this prototype.</p>
   </footer>
 </body>
 </html>

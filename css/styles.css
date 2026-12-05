@@ -68,6 +68,12 @@
 /* 2. RESET / BASE -------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* A3 fix (Lighthouse desktop CLS 0.648): the page started shorter than the
+   window, then grew when feed.js loaded the activities. The scrollbar
+   appeared and pushed the whole centred layout sideways. Reserving the
+   scrollbar's space from the start stops that shift. */
+html { scrollbar-gutter: stable; }
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -118,10 +124,11 @@ a { color: var(--accent-text); }
 .layout {
   display: grid;
   grid-template-columns: 1fr;
+  /* A3 (finding U1): profile + streak first on mobile, not below the footer links */
   grid-template-areas:
+    "profile"
     "main"
-    "aside"
-    "profile";
+    "aside";
   gap: var(--space-4);
   max-width: var(--max-width);
   margin: 0 auto;
@@ -141,9 +148,11 @@ a { color: var(--accent-text); }
 @media (min-width: 48rem) {
   .layout {
     grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+    /* A3 (finding U1): profile at the top of the right column on tablets,
+       instead of floating halfway down it */
     grid-template-areas:
-      "main aside"
-      "main profile";
+      "main profile"
+      "main aside";
     align-items: start;
   }
   .layout--two { grid-template-areas: "main aside"; }
@@ -197,7 +206,11 @@ a { color: var(--accent-text); }
 .wordmark small { display: none; font-weight: 400; color: var(--text-muted); font-size: var(--fs-sm); }
 @media (min-width: 75rem) { .wordmark small { display: inline; } }
 
-/* Hamburger: shown on mobile only */
+/* Hamburger: shown on mobile only.
+   A3 (finding U4): order puts it in the far-right corner, where people
+   expect the menu, with the theme and profile buttons to its left. */
+.header-tools { order: 1; }
+.nav-toggle { order: 2; }
 .nav-toggle {
   display: inline-flex;
   align-items: center;
@@ -258,9 +271,24 @@ a { color: var(--accent-text); }
   font-weight: 700;
 }
 /* Out-of-scope Strava sections: visible for realism, clearly disabled */
-.primary-nav .is-out-of-scope { color: var(--text-muted); }
+.primary-nav .is-out-of-scope { color: var(--text-muted); cursor: not-allowed; }
+/* A2 feedback + A3 finding U2: a visible "Soon" tag so it's clear before
+   tapping that these sections aren't built (not colour alone - WCAG 1.4.1) */
+.primary-nav .is-out-of-scope::after {
+  content: "Soon";
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
 
-@media (min-width: 48rem) {
+/* A3: full nav from 62rem (992px). With the "Soon" tags it no longer fits
+   at tablet width, so tablets keep the hamburger menu (found in responsive
+   re-test at 768px). */
+@media (min-width: 62rem) {
   .nav-toggle { display: none; }
   .primary-nav {
     display: block;
@@ -280,7 +308,7 @@ a { color: var(--accent-text); }
 
 .header-tools { display: flex; align-items: center; gap: var(--space-1); }
 .header-tools .is-visual-only { display: none; }     /* search/bell/upload: desktop only */
-@media (min-width: 62rem) { .header-tools .is-visual-only { display: inline-grid; } }
+@media (min-width: 75rem) { .header-tools .is-visual-only { display: inline-grid; } }
 
 .theme-toggle[aria-pressed="true"] { color: var(--accent-text); }
 
@@ -403,7 +431,9 @@ a { color: var(--accent-text); }
   color: #fff;
   background: #6b6b76;
 }
-.avatar--sm { width: 1.5rem; height: 1.5rem; font-size: 0.625rem; }
+/* A3 fix (WAVE "very small text" x15): initials were 10px; now 11px */
+.avatar--sm { width: 1.5rem; height: 1.5rem; font-size: 0.6875rem; }
+.avatar--header { width: 2rem; height: 2rem; font-size: 0.75rem; }
 .avatar--lg { width: 4.5rem; height: 4.5rem; font-size: 1.5rem; }
 .avatar--c0 { background: #1f6f8b; }
 .avatar--c1 { background: #7a4fb0; }
@@ -496,6 +526,9 @@ a { color: var(--accent-text); }
 }
 .form-field textarea { min-height: 8rem; resize: vertical; }
 .form-field .hint  { font-size: var(--fs-sm); color: var(--text-muted); margin: var(--space-1) 0 0; }
+.form-field .hint--ok { color: var(--success); }
+[data-theme="dark"] .form-field .hint--ok { color: #7dd99a; }
+.label-note { font-weight: 400; color: var(--text-muted); }
 .form-field .error { font-size: var(--fs-sm); color: var(--danger); margin: var(--space-1) 0 0; }
 .form-field .error:empty { display: none; }
 .form-field [aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
@@ -525,7 +558,18 @@ a { color: var(--accent-text); }
 }
 
 /* Profile card (left column) */
-.profile-card { text-align: center; padding: 0; overflow: hidden; }
+.profile-card { text-align: center; padding: 0; overflow: hidden; scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
+.profile-card__streak strong { font-size: var(--fs-sm); color: var(--text); }
+/* A3 (finding U1): on phones the card sits above the feed, so keep it short:
+   avatar beside name and stats, streak row, extras hidden until tablet width */
+@media (max-width: 47.99rem) {
+  .profile-card__top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 var(--space-3); text-align: left; padding: var(--space-3); }
+  .profile-card__top .avatar { grid-row: span 2; margin: 0; width: 3.5rem; height: 3.5rem; font-size: 1.125rem; }
+  .profile-card__top h2 { margin: 0; }
+  .profile-card .stats { justify-content: flex-start; gap: var(--space-3); }
+  .profile-card .stat { align-items: flex-start; }
+  .profile-card__section--extra { display: none; }
+}
 .profile-card__top { padding: var(--space-4) var(--space-3) var(--space-3); }
 .profile-card__top .avatar { margin: 0 auto var(--space-2); }
 .profile-card .stats { justify-content: space-around; }
@@ -662,6 +706,27 @@ a { color: var(--accent-text); }
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
+
+/* Toast: short message when an out-of-scope item is tapped (A3, finding U2) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translate(-50%, 1rem);
+  max-width: min(90vw, 24rem);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--fs-sm);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 200;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 /* 7. UTILITIES ------------------------------------------------------------ */
 .visually-hidden {

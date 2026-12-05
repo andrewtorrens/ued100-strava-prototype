@@ -31,7 +31,7 @@
     });
 
     // If the window grows past the mobile breakpoint, reset menu state
-    const desktop = window.matchMedia('(min-width: 48rem)');
+    const desktop = window.matchMedia('(min-width: 62rem)')  // A3: matches the CSS nav breakpoint;
     desktop.addEventListener('change', (e) => { if (e.matches) setMenu(false); });
   }
 
@@ -64,8 +64,35 @@
     });
   }
 
-  /* ---------- 3. Out-of-scope links ---------- */
+  /* ---------- 3. Out-of-scope links ----------
+     A2 feedback + A3 usability finding U2: testers tapped Training, Maps and
+     Challenges and nothing happened, so they kept trying other links. Now a
+     tap shows a short message explaining the item isn't in the prototype
+     (Nielsen: visibility of system status). Built with textContent only. */
+  let toast = null;
+  let toastTimer = null;
+
+  function showToast(text) {
+    if (!toast) {
+      toast = document.createElement('p');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');   // announced by screen readers
+      document.body.append(toast);
+    }
+    toast.textContent = text;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3000);
+  }
+
   document.querySelectorAll('a[aria-disabled="true"]').forEach((link) => {
-    link.addEventListener('click', (e) => e.preventDefault());
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const label = (link.getAttribute('aria-label') || link.textContent)
+        .replace(/\(not part of this prototype\)/i, '')
+        .replace(/soon$/i, '')
+        .trim();
+      showToast(`${label} isn't part of this prototype yet.`);
+    });
   });
 })();

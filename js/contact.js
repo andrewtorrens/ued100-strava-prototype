@@ -69,12 +69,17 @@
   // Character count in the message hint
   const message = document.getElementById('message');
   const hint = document.getElementById('message-hint');
-  message.addEventListener('input', () => {
+  // A3 (finding U3): show progress towards the minimum from the first keystroke,
+  // and a clear "ready" state once it's met, so the rule is met before submitting.
+  function updateHint() {
     const n = message.value.trim().length;
-    hint.textContent = n < MESSAGE_MIN
-      ? `At least ${MESSAGE_MIN} characters (${n} so far).`
-      : `${n} / ${MESSAGE_MAX} characters.`;
-  });
+    const ready = n >= MESSAGE_MIN;
+    hint.textContent = ready
+      ? `✓ ${n} / ${MESSAGE_MAX} characters.`
+      : `${n} of ${MESSAGE_MIN} characters minimum.`;
+    hint.classList.toggle('hint--ok', ready);
+  }
+  message.addEventListener('input', updateHint);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault(); // prototype: nothing is sent anywhere
@@ -102,7 +107,7 @@
     again.addEventListener('click', () => {
       form.reset();
       submitted = false;
-      hint.textContent = `At least ${MESSAGE_MIN} characters.`;
+      updateHint();
       success.hidden = true;
       form.hidden = false;
       document.getElementById('name').focus();
